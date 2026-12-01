@@ -218,7 +218,7 @@ begin
 
   select array_agg(id order by extensions.gen_random_uuid()) into ids from public.people;
 
-  delete from public.pairings;
+  delete from public.pairings where true;
   for i in 1..n loop
     insert into public.pairings (santa_id, giftee_id)
     values (ids[i], ids[(i % n) + 1]);
